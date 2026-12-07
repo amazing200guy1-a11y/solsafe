@@ -158,7 +158,8 @@
         <input type="number" class="ti-input" id="fiat-amt" value="50" min="1" style="width:120px;" />
         <button class="btn btn-platinum" onclick="runCheck()">Check Safety &amp; Price</button>
       </div>
-      <div id="status-line" style="font-family:var(--font-mono); font-size:12px; color:var(--slate); margin-top:12px;">
+      <div id="fiat-ticker" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; font-family:var(--font-mono); font-size:11px; color:var(--slate);"></div>
+      <div id="status-line" style="font-family:var(--font-mono); font-size:12px; color:var(--slate); margin-top:10px;">
         Checking JUP safety &amp; conversion...
       </div>
     </div>
@@ -171,6 +172,9 @@
             <div class="big-verdict" id="verdict-text">-</div>
           </div>
           <span class="pill ok" id="score-pill">SCORE: -/100</span>
+        </div>
+        <div style="background:#070B12; border:1px solid var(--border); border-radius:999px; height:10px; overflow:hidden; margin-bottom:16px;">
+          <div id="safety-gauge-bar" style="height:100%; width:0%; background:var(--ok-text); transition:width 0.45s ease, background 0.3s ease;"></div>
         </div>
         <div id="qa-list"></div>
       </div>
@@ -195,6 +199,16 @@
       </div>
     </div>
 
+    <div class="titanium-card" style="margin-top:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-size:13px; font-weight:700; font-family:var(--font-mono); color:var(--slate); text-transform:uppercase;">Recent Consumer Safety Checks</div>
+        <span class="pill" id="history-count">0 CHECKED</span>
+      </div>
+      <div id="history-strip" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span style="font-size:12px; color:var(--muted);">Checks appear here so you can compare tokens side by side.</span>
+      </div>
+    </div>
+
     <footer style="margin-top:26px; padding-top:14px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:var(--font-mono); font-size:11px; color:var(--muted);">
       <span>SolSafe &middot; Consumer Solana Safety &amp; Local Pay Companion</span>
       <span>Token Security, Prices &amp; Fiat Rates Powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" style="color:var(--platinum);">CoinGecko API</a></span>
@@ -203,10 +217,34 @@
 
   <script>
     let latestPayUri = '';
+    const recentChecks = [];
 
     function pick(mint) {
       document.getElementById('mint-input').value = mint;
       runCheck();
+    }
+
+    async function loadFiatTicker() {
+      try {
+        const res = await fetch('/api/fiat-rates');
+        const data = await res.json();
+        const r = data.rates || {};
+        document.getElementById('fiat-ticker').innerHTML = [
+          `<span class="pill">1 USD = &#8358;${Number(r.ngn || 0).toLocaleString(undefined,{maximumFractionDigits:0})} NGN</span>`,
+          `<span class="pill">1 USD = &euro;${Number(r.eur || 0).toFixed(2)} EUR</span>`,
+          `<span class="pill">1 USD = &pound;${Number(r.gbp || 0).toFixed(2)} GBP</span>`,
+          `<span class="pill">1 USD = C$${Number(r.cad || 0).toFixed(2)} CAD</span>`,
+        ].join('');
+      } catch (_) {}
+    }
+
+    function renderHistory() {
+      document.getElementById('history-count').textContent = `${recentChecks.length} CHECKED`;
+      if (!recentChecks.length) return;
+      document.getElementById('history-strip').innerHTML = recentChecks.map(h => {
+        const cls = h.verdict === 'SAFE' ? 'ok' : (h.verdict === 'CAUTION' ? 'warn' : 'err');
+        return `<button class="btn btn-sm" onclick="pick('${h.mint}')">${h.symbol} &middot; <span class="pill ${cls}" style="padding:2px 7px;">${h.verdict} (${h.score})</span></button>`;
+      }).join('');
     }
 
     async function connectWallet() {
@@ -236,21 +274,32 @@
         document.getElementById('tok-title').textContent = `${data.token.name} (${data.token.symbol}) · $${Number(data.token.price_usd).toFixed(4)}`;
         const vEl = document.getElementById('verdict-text');
         const pEl = document.getElementById('score-pill');
+        const gEl = document.getElementById('safety-gauge-bar');
         pEl.textContent = `SCORE: ${data.safety_score}/100`;
+        gEl.style.width = `${Math.max(5, Math.min(100, data.safety_score))}%`;
 
         if (data.verdict === 'SAFE') {
           vEl.textContent = 'SAFE TO USE';
           vEl.style.color = 'var(--ok-text)';
           pEl.className = 'pill ok';
+          gEl.style.background = 'var(--ok-text)';
         } else if (data.verdict === 'CAUTION') {
           vEl.textContent = 'USE CAUTION';
           vEl.style.color = 'var(--warn-text)';
           pEl.className = 'pill warn';
+          gEl.style.background = 'var(--warn-text)';
         } else {
           vEl.textContent = 'HIGH RISK';
           vEl.style.color = 'var(--err-text)';
           pEl.className = 'pill err';
+          gEl.style.background = 'var(--err-text)';
         }
+
+        const existingIdx = recentChecks.findIndex(x => x.mint === data.token.mint);
+        if (existingIdx !== -1) recentChecks.splice(existingIdx, 1);
+        recentChecks.unshift({ mint: data.token.mint, symbol: data.token.symbol, verdict: data.verdict, score: data.safety_score });
+        if (recentChecks.length > 5) recentChecks.pop();
+        renderHistory();
 
         document.getElementById('qa-list').innerHTML = (data.plain_answers || []).map(item => `
           <div class="tray qa-item">
@@ -281,6 +330,7 @@
       });
     }
 
+    loadFiatTicker();
     runCheck();
   </script>
 </body>
