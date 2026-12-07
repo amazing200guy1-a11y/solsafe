@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolSafe · Intro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #04070D;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(44, 56, 76, 0.7) 0%, rgba(15, 19, 28, 0.25) 55%, transparent 80%),
+        linear-gradient(rgba(200, 220, 240, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 220, 240, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      color: #F8FAFC; font-family: 'Outfit', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .chassis {
+      width: 1080px; max-width: 94vw; padding: 40px 44px;
+      background: linear-gradient(165deg, #2A3446 0%, #171F2C 45%, #0B0F17 100%);
+      border: 1px solid rgba(226, 232, 240, 0.22); border-radius: 26px;
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; opacity: 0; animation: up 0.6s ease forwards 0.15s; }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .crest {
+      width: 54px; height: 54px; border-radius: 14px; background: #0B1018;
+      border: 1px solid rgba(226, 232, 240, 0.25); display: flex; align-items: center; justify-content: center;
+    }
+    h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
+    .sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6EE7B7; margin-top: 4px; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      padding: 7px 14px; border-radius: 999px; background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(110, 231, 183, 0.35); color: #6EE7B7;
+    }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 30px 0 24px; }
+    .card {
+      background: #0B1018; border: 1px solid rgba(200, 220, 240, 0.14); border-radius: 14px; padding: 18px;
+      opacity: 0; transform: translateY(14px);
+    }
+    .c1 { animation: up 0.5s ease forwards 0.9s; }
+    .c2 { animation: up 0.5s ease forwards 1.6s; }
+    .c3 { animation: up 0.5s ease forwards 2.3s; border-color: rgba(110, 231, 183, 0.35); }
+    .q { font-size: 13px; color: #94A3B8; margin-bottom: 6px; }
+    .a { font-size: 17px; font-weight: 700; color: #6EE7B7; }
+    .banner {
+      background: #070B12; border: 1px solid rgba(110, 231, 183, 0.3); border-radius: 14px; padding: 18px 20px;
+      font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #E2E8F0;
+      opacity: 0; animation: up 0.6s ease forwards 3.2s;
+    }
+    @keyframes up { to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="chassis">
+    <div class="top">
+      <div class="brand">
+        <div class="crest">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#6EE7B7" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 12L11 14L15 10" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>SOLSAFE</h1>
+          <div class="sub">PLAIN-ENGLISH TOKEN SAFETY &amp; LOCAL-CURRENCY SOLANA PAY</div>
+        </div>
+      </div>
+      <div class="pill">CONSUMER APPS</div>
+    </div>
+    <div class="cards">
+      <div class="card c1"><div class="q">Can I cash out easily?</div><div class="a">Yes &mdash; Smooth Exit</div></div>
+      <div class="card c2"><div class="q">Do whales control too much?</div><div class="a">No &mdash; Healthy Supply</div></div>
+      <div class="card c3"><div class="q">Pay in Local Currency?</div><div class="a">NGN &bull; USD &bull; EUR &rarr; QR</div></div>
+    </div>
+    <div class="banner">
+      C++17 Safety Scoring Under the Hood &bull; Zero Crypto Jargon on Screen &bull; Powered by CoinGecko API
+    </div>
+  </div>
+</body>
+</html>

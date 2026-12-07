@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolSafe · Plain-English Solana Token Safety &amp; Local Pay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #04070D;
+      --border: rgba(200, 220, 240, 0.12);
+      --border-chamfer: rgba(200, 220, 240, 0.20);
+      --text: #F8FAFC;
+      --platinum: #E2E8F0;
+      --slate: #94A3B8;
+      --muted: #64748B;
+      --ok-text: #6EE7B7;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --ok-border: rgba(110, 231, 183, 0.35);
+      --warn-text: #FDE68A;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(253, 230, 138, 0.35);
+      --err-text: #FDA4AF;
+      --err-bg: rgba(225, 29, 72, 0.14);
+      --err-border: rgba(253, 164, 175, 0.38);
+      --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      -webkit-font-smoothing: antialiased;
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -8%, rgba(35, 44, 59, 0.58) 0%, rgba(15, 19, 28, 0.22) 48%, transparent 75%),
+        linear-gradient(rgba(200, 220, 240, 0.014) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 220, 240, 0.014) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 26px 24px 60px; }
+    .titanium-card {
+      background: linear-gradient(180deg, #232C3B 0%, #171E2A 52%, #0F131C 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 var(--border-chamfer);
+      padding: 22px;
+    }
+    .tray {
+      background: #0B1018;
+      border: 1px solid rgba(200, 220, 240, 0.09);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--border);
+      gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .crest {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(180deg, #273244, #131924);
+      border: 1px solid var(--border-chamfer);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .title {
+      font-size: 23px; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #FFFFFF 20%, #E2E8F0 65%, #94A3B8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sub { font-size: 12px; color: var(--slate); }
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em;
+      background: #1E2838; border: 1px solid var(--border-chamfer); color: #D8E8F8;
+      text-decoration: none;
+    }
+    .pill.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .pill.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .pill.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+
+    .btn {
+      font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+      padding: 10px 16px; border-radius: 11px; cursor: pointer;
+      border: 1px solid var(--border-chamfer);
+      background: linear-gradient(180deg, #202938, #141A24); color: var(--platinum);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
+    .btn-platinum { background: linear-gradient(180deg, #F8FAFC, #CBD5E1); color: #090D14; border: 1px solid #FFF; font-weight: 700; }
+
+    .ti-input, .ti-select {
+      background: #0B1018; border: 1px solid var(--border-chamfer); color: var(--text);
+      padding: 10px 13px; border-radius: 9px; font-family: var(--font-mono); font-size: 13px;
+    }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+
+    .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-top: 18px; }
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+    .score-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .big-verdict { font-size: 26px; font-weight: 800; }
+    .qa-item { margin-bottom: 10px; }
+    .qa-q { font-size: 12px; color: var(--slate); font-weight: 600; }
+    .qa-a { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+    .qr-wrap {
+      display: flex; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap;
+    }
+    .qr-box {
+      width: 132px; height: 132px; border-radius: 12px; background: #FFFFFF; padding: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="crest" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#6EE7B7" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 12L11 14L15 10" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="title">SOLSAFE</div>
+          <div class="sub">Before you buy or pay on Solana — plain-English safety &amp; local currency check</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-sm" id="wallet-btn" onclick="connectWallet()">Connect Wallet</button>
+        <a class="pill" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">DATA BY COINGECKO API</a>
+      </div>
+    </header>
+
+    <div class="titanium-card">
+      <div style="font-size:15px; font-weight:700;">1. Pick a token &amp; enter your local budget</div>
+      <div class="controls">
+        <button class="btn btn-sm" onclick="pick('So11111111111111111111111111111111111111112')">SOL</button>
+        <button class="btn btn-sm" onclick="pick('JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN')">JUP</button>
+        <button class="btn btn-sm" onclick="pick('DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263')">BONK</button>
+        <button class="btn btn-sm" onclick="pick('EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm')">WIF</button>
+      </div>
+      <div class="controls">
+        <input type="text" class="ti-input" id="mint-input" style="flex:1; min-width:260px;" value="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" placeholder="Paste any Solana token address..." />
+        <select class="ti-select" id="fiat-cur">
+          <option value="USD" selected>USD ($)</option>
+          <option value="NGN">NGN (&#8358;)</option>
+          <option value="EUR">EUR (&euro;)</option>
+          <option value="GBP">GBP (&pound;)</option>
+          <option value="CAD">CAD (C$)</option>
+        </select>
+        <input type="number" class="ti-input" id="fiat-amt" value="50" min="1" style="width:120px;" />
+        <button class="btn btn-platinum" onclick="runCheck()">Check Safety &amp; Price</button>
+      </div>
+      <div id="status-line" style="font-family:var(--font-mono); font-size:12px; color:var(--slate); margin-top:12px;">
+        Checking JUP safety &amp; conversion...
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="titanium-card">
+        <div class="score-row">
+          <div>
+            <div style="font-size:12px; color:var(--slate); font-family:var(--font-mono);" id="tok-title">TOKEN SAFETY VERDICT</div>
+            <div class="big-verdict" id="verdict-text">-</div>
+          </div>
+          <span class="pill ok" id="score-pill">SCORE: -/100</span>
+        </div>
+        <div id="qa-list"></div>
+      </div>
+
+      <div class="titanium-card">
+        <div style="font-size:12px; color:var(--slate); font-family:var(--font-mono);">LOCAL CURRENCY &rarr; SOLANA PAY</div>
+        <div style="font-size:24px; font-weight:800; margin-top:6px;" id="pay-headline">-</div>
+        <div style="font-size:13px; color:var(--slate); margin-top:3px;" id="pay-sub">-</div>
+
+        <div class="qr-wrap">
+          <div class="qr-box">
+            <img id="qr-img" width="116" height="116" alt="Solana Pay QR Code" src="" style="display:none;" />
+          </div>
+          <div style="flex:1; min-width:180px;">
+            <div style="font-size:12px; color:var(--slate); margin-bottom:8px;">
+              Scan with any Solana mobile wallet (Phantom / Solflare) or copy the payment link:
+            </div>
+            <button class="btn btn-sm btn-platinum" onclick="copyPayLink()">Copy Solana Pay Link</button>
+            <div id="copy-note" style="font-family:var(--font-mono); font-size:11px; color:var(--ok-text); margin-top:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer style="margin-top:26px; padding-top:14px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:var(--font-mono); font-size:11px; color:var(--muted);">
+      <span>SolSafe &middot; Consumer Solana Safety &amp; Local Pay Companion</span>
+      <span>Token Security, Prices &amp; Fiat Rates Powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" style="color:var(--platinum);">CoinGecko API</a></span>
+    </footer>
+  </div>
+
+  <script>
+    let latestPayUri = '';
+
+    function pick(mint) {
+      document.getElementById('mint-input').value = mint;
+      runCheck();
+    }
+
+    async function connectWallet() {
+      const p = window.solana || (window.solflare && window.solflare.isSolflare ? window.solflare : null);
+      if (p) {
+        try {
+          const r = await p.connect();
+          const pk = r.publicKey ? r.publicKey.toString() : p.publicKey.toString();
+          document.getElementById('wallet-btn').textContent = pk.slice(0, 4) + '...' + pk.slice(-4);
+          return;
+        } catch (_) {}
+      }
+      document.getElementById('wallet-btn').textContent = 'Demo Wallet Ready';
+    }
+
+    async function runCheck() {
+      const mint = document.getElementById('mint-input').value.trim();
+      const amt = Number(document.getElementById('fiat-amt').value || 50);
+      const cur = document.getElementById('fiat-cur').value;
+      if (!mint) return;
+      document.getElementById('status-line').textContent = `Checking ${cur} ${amt} safety & liquidity via CoinGecko...`;
+      try {
+        const res = await fetch(`/api/check?token_mint=${encodeURIComponent(mint)}&fiat_amount=${amt}&fiat_currency=${cur}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Check failed');
+
+        document.getElementById('tok-title').textContent = `${data.token.name} (${data.token.symbol}) · $${Number(data.token.price_usd).toFixed(4)}`;
+        const vEl = document.getElementById('verdict-text');
+        const pEl = document.getElementById('score-pill');
+        pEl.textContent = `SCORE: ${data.safety_score}/100`;
+
+        if (data.verdict === 'SAFE') {
+          vEl.textContent = 'SAFE TO USE';
+          vEl.style.color = 'var(--ok-text)';
+          pEl.className = 'pill ok';
+        } else if (data.verdict === 'CAUTION') {
+          vEl.textContent = 'USE CAUTION';
+          vEl.style.color = 'var(--warn-text)';
+          pEl.className = 'pill warn';
+        } else {
+          vEl.textContent = 'HIGH RISK';
+          vEl.style.color = 'var(--err-text)';
+          pEl.className = 'pill err';
+        }
+
+        document.getElementById('qa-list').innerHTML = (data.plain_answers || []).map(item => `
+          <div class="tray qa-item">
+            <div class="qa-q">${item.question}</div>
+            <div class="qa-a">${item.answer}</div>
+          </div>
+        `).join('');
+
+        const pay = data.payment;
+        document.getElementById('pay-headline').textContent = `${pay.fiat_amount} ${pay.fiat_currency} = ${pay.token_amount} ${data.token.symbol}`;
+        document.getElementById('pay-sub').textContent = `Approx. $${pay.usd_equivalent} USD • Pool TVL: $${Number(data.token.reserve_usd).toLocaleString()}`;
+        latestPayUri = pay.solana_pay_uri;
+
+        const qrImg = document.getElementById('qr-img');
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(latestPayUri)}`;
+        qrImg.style.display = 'block';
+
+        document.getElementById('status-line').textContent = `Done in ${data.elapsed_us} us (${data.engine}) — Ready for beginners & Solana Pay.`;
+      } catch (err) {
+        document.getElementById('status-line').textContent = 'Error: ' + err.message;
+      }
+    }
+
+    function copyPayLink() {
+      if (!latestPayUri) return;
+      navigator.clipboard.writeText(latestPayUri).then(() => {
+        document.getElementById('copy-note').textContent = 'Solana Pay link copied!';
+      });
+    }
+
+    runCheck();
+  </script>
+</body>
+</html>

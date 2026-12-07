@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+cpp_safety/*.dll
+cpp_safety/*.so
