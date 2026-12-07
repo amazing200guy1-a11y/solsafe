@@ -22,6 +22,13 @@
 
 ---
 
+## Screenshots
+
+### 1. Consumer Safety Verdict & Local-Currency Solana Pay QR
+![SolSafe Consumer Safety and Solana Pay](assets/screen1-jup-usd.png)
+
+---
+
 ## Setup (`.env.example`)
 
 ```bash
