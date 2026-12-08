@@ -10,6 +10,22 @@
 - **The Everyday Problem:** Beginners get sent Solana token links every day and only want two answers: *"Is this token safe?"* and *"How much is $50 or ₦50,000 in this token?"* Existing tools dump intimidating developer jargon.
 - **How SolSafe Fixes It:** **SolSafe** hides a **compiled C++17 safety kernel** behind **one beginner-friendly screen** showing a `SAFE` / `CAUTION` / `RISKY` safety gauge (`0–100`), **3 plain-English Yes/No answers**, live **local-currency conversion (`USD`, `NGN`, `EUR`, `GBP`, `CAD`)**, and a **scannable Solana Pay QR code**.
 
+## Try It in Two Minutes
+
+| Step | What to do | What you should see |
+| :--- | :--- | :--- |
+| **1** | Open https://solsafe-oi9b.onrender.com | Clean single-screen safety checker + live `USD / NGN / EUR / GBP / CAD` fiat ticker |
+| **2** | Check a token & enter a local budget (e.g. `₦50,000 NGN` or `$50 USD`) | `0–100` Safety Gauge (`SAFE` / `CAUTION` / `RISKY`) + 3 plain-English Yes/No checks |
+| **3** | Inspect **Solana Pay QR** | Live scannable `solana:` URI sized dynamically to your local-currency budget |
+
+## What Is Verified vs. Current Boundary
+
+| What is live and verified | Where the boundary is |
+| :--- | :--- |
+| Live CoinGecko token security metadata (mint/freeze authority, top-10 concentration, pool depth) & live fiat rates | SolSafe is **read-only & non-custodial** — it scores risk and builds the `solana:` QR URI, leaving actual swap/payment signing to Phantom/Solflare |
+| Compiled **C++17 (`g++ -O3`)** consumer safety score (`score_consumer_safety`) | Checks rely on live CoinGecko pool/info endpoints; newly created tokens without CoinGecko indexing cannot be scored |
+| Local verification suite: `python -m pytest` (**3 passed**) & live `/api/health` (**200 OK**) | Render free tier sleeps when idle (~20–30s cold start if inactive) |
+
 ---
 
 ## System Architecture
