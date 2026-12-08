@@ -24,7 +24,7 @@
 | :--- | :--- |
 | Live CoinGecko token security metadata (mint/freeze authority, top-10 concentration, pool depth) & live fiat rates | SolSafe is **read-only & non-custodial** — it scores risk and builds the `solana:` QR URI, leaving actual swap/payment signing to Phantom/Solflare |
 | Compiled **C++17 (`g++ -O3`)** consumer safety score (`score_consumer_safety`) | Checks rely on live CoinGecko pool/info endpoints; newly created tokens without CoinGecko indexing cannot be scored |
-| Local verification suite: `python -m pytest` (**3 passed**) & live `/api/health` (**200 OK**) | Render free tier sleeps when idle (~20–30s cold start if inactive) |
+| Local verification suite: `python -m pytest` (**3 passed**) & live `/api/health` (**200 OK**) | Fiat FX and pool depth checks require active CoinGecko API connectivity |
 
 ---
 
